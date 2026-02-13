@@ -15,15 +15,15 @@ fmt:
 
 .PHONY: vet
 ## Run go vet
-vet:
+vet: fmt
 	go vet ./...
 
 .PHONY: lint
 ## Run golangci-lint
-lint:
+lint: vet
 	docker run --rm -v $(CURDIR):/app -w /app golangci/golangci-lint:latest golangci-lint run ./...
 
 .PHONY: test
 ## Run tests
-test:
+test: lint
 	go test -v ./...
