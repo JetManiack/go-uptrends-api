@@ -88,7 +88,8 @@ func (o *AccountStatistics) GetExpirationDate() *string {
 // and a boolean to check if the value has been set.
 func (o *AccountStatistics) GetExpirationDateOk() (*string, bool) {
 	if o == nil || IsNil(o.ExpirationDate) {
-		return &string{}, false
+		s := ""
+		return &s, false
 	}
 	return o.ExpirationDate, true
 }
