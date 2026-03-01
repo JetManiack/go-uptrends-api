@@ -20,7 +20,7 @@ var _ MappedNullable = &AccountStatistics{}
 // AccountStatistics struct for AccountStatistics
 type AccountStatistics struct {
 	AccountId               *string                `json:"AccountId,omitempty"`
-	ExpirationDate          map[string]interface{} `json:"ExpirationDate,omitempty"`
+	ExpirationDate          *string                `json:"ExpirationDate,omitempty"`
 	MonitorQuota            *MonitorQuota          `json:"MonitorQuota,omitempty"`
 	OperatorQuota           *OperatorQuota         `json:"OperatorQuota,omitempty"`
 	RemainingMessageCredits *int32                 `json:"RemainingMessageCredits,omitempty"`
