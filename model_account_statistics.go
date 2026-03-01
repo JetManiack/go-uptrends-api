@@ -20,7 +20,7 @@ var _ MappedNullable = &AccountStatistics{}
 // AccountStatistics struct for AccountStatistics
 type AccountStatistics struct {
 	AccountId               *string                `json:"AccountId,omitempty"`
-	ExpirationDate          map[string]interface{} `json:"ExpirationDate,omitempty"`
+	ExpirationDate          *string                `json:"ExpirationDate,omitempty"`
 	MonitorQuota            *MonitorQuota          `json:"MonitorQuota,omitempty"`
 	OperatorQuota           *OperatorQuota         `json:"OperatorQuota,omitempty"`
 	RemainingMessageCredits *int32                 `json:"RemainingMessageCredits,omitempty"`
@@ -76,9 +76,9 @@ func (o *AccountStatistics) SetAccountId(v string) {
 }
 
 // GetExpirationDate returns the ExpirationDate field value if set, zero value otherwise.
-func (o *AccountStatistics) GetExpirationDate() map[string]interface{} {
+func (o *AccountStatistics) GetExpirationDate() *string {
 	if o == nil || IsNil(o.ExpirationDate) {
-		var ret map[string]interface{}
+		var ret *string
 		return ret
 	}
 	return o.ExpirationDate
@@ -86,9 +86,10 @@ func (o *AccountStatistics) GetExpirationDate() map[string]interface{} {
 
 // GetExpirationDateOk returns a tuple with the ExpirationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AccountStatistics) GetExpirationDateOk() (map[string]interface{}, bool) {
+func (o *AccountStatistics) GetExpirationDateOk() (*string, bool) {
 	if o == nil || IsNil(o.ExpirationDate) {
-		return map[string]interface{}{}, false
+		s := ""
+		return &s, false
 	}
 	return o.ExpirationDate, true
 }
@@ -103,7 +104,7 @@ func (o *AccountStatistics) HasExpirationDate() bool {
 }
 
 // SetExpirationDate gets a reference to the given map[string]interface{} and assigns it to the ExpirationDate field.
-func (o *AccountStatistics) SetExpirationDate(v map[string]interface{}) {
+func (o *AccountStatistics) SetExpirationDate(v *string) {
 	o.ExpirationDate = v
 }
 
